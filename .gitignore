@@ -1,0 +1,79 @@
+# Local-only personal planning and review records
+/实习/
+/实习规划/
+
+# Python, notebooks, environments, IDE settings
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.conda/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Credentials and private configuration; templates may be reviewed separately
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials*.json
+secrets*.json
+*.local
+
+# Runtime output, model weights and datasets
+*.log
+*.tmp
+*.bak
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+**/checkpoints/
+**/runs/
+**/wandb/
+**/logs/
+**/outputs/
+**/MNIST_data/
+**/dataset/
+**/datasets/
+
+# Downloaded PDFs: redistribution permission must be checked per item
+*.pdf
+
+# Third-party projects retained locally; no redistribution license confirmed
+/Resources/External/llm_interview_note/
+/LLM/Tokenizer/BPE/bpe-tokenizer/
+/Reinforcement_Learning/Resources/Book-Mathematical-Foundation-of-Reinforcement-Learning/
+
+# Existing media with unverified source or redistribution permission
+/Deep_Learning/ViT/Image/ViT.png
+/Transformer/Transformer/transformer.png
+
+# Preserve historical outputs containing local identity paths; do not scrub them
+/Deep_Learning/CNN/CNN.ipynb
+
+# Existing Vibe Coding projects remain local pending code/media rights review
+/Vibe_Coding/CV Evaluation/
+/Vibe_Coding/Nawa Laugh/
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+**/.cache/
+**/data/uploads/
+**/uploads/
+**/.streamlit/secrets.toml
+
+# Public topic placeholders; never add these inside ignored private packages
+!.gitkeep
