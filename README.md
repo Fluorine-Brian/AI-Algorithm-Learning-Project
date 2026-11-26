@@ -1,74 +1,178 @@
-# AI-Algorithm-Learning
+<h1 align="center">AI Algorithm Learning</h1>
 
-面向 AI 学习者的长期学习仓库：连接理论、数学推导、手算、数值实现、模型理解与独立 AI 编程。
+<p align="center">
+  <strong>从数学原理到模型实现，从理论推导到独立 AI 编程</strong>
+</p>
 
-项目处于持续建设阶段。专题目录已建立，部分内容仅有 `.gitkeep`；已有代码或 Notebook 只说明存在学习材料，不代表独立完成、正确性已验证或知识已经掌握。当前不提供完整模型实现集或完成比例。
+<p align="center">
+  A structured learning repository for AI theory, mathematical derivations and hands-on implementation.
+</p>
 
-## 从哪里开始
+<p align="center">
+  <img src="https://img.shields.io/badge/Focus-AI%20Algorithms-2563eb?style=flat-square" alt="Focus: AI Algorithms">
+  <img src="https://img.shields.io/badge/Tools-Python%20%7C%20NumPy%20%7C%20PyTorch-0f766e?style=flat-square" alt="Tools: Python, NumPy and PyTorch">
+  <img src="https://img.shields.io/badge/Status-In%20Progress-d97706?style=flat-square" alt="Status: In Progress">
+  <img src="https://img.shields.io/badge/License-Pending-64748b?style=flat-square" alt="License: Pending">
+</p>
 
-- [系统学习路线](LEARNING_ROADMAP.md)：知识依赖、P0/P1/P2、推导与实现要求、掌握标准。
-- [学习进度](LEARNING_PROGRESS.md)：只登记实际材料和可核验学习证据。
-- [项目结构与维护](PROJECT_OVERVIEW.md)：现有文件、跨专题归属及维护边界。
-- [资源与许可证索引](Resources/README.md)：官方入口、第三方来源和公开状态。
-- [协作规范](AGENTS.md)：理论、手撕和代码评审方式。
+<p align="center">
+  <a href="LEARNING_ROADMAP.md"><strong>学习路线</strong></a> ·
+  <a href="LEARNING_PROGRESS.md"><strong>学习进度</strong></a> ·
+  <a href="Resources/README.md"><strong>学习资源</strong></a> ·
+  <a href="PROJECT_OVERVIEW.md"><strong>仓库结构</strong></a> ·
+  <a href="AGENTS.md"><strong>协作规范</strong></a>
+</p>
 
-## 知识体系与目录导航
+---
 
-| 模块 | 定位 |
-|---|---|
-| [Python 基础与科学计算](Python_Basis/) | 语言机制、数组/张量语义及可读的数值编程 |
-| [数学](Mathematics/) | 概念、几何、推导、手算、数值分析与优化 |
-| [计算机基础](Computer_Science_Basics/) | 服务模型研发的体系结构、浮点、并行与分布式训练原理 |
-| [传统机器学习](Machine_Learning/) | 目标函数、统计假设、训练与评估 |
-| [深度学习](Deep_Learning/) | 自动求导、训练组件、经典网络及生成模型 |
-| [Transformer](Transformer/) | 注意力、位置编码、架构和计算机制 |
-| [大语言模型](LLM/) | 分词、架构、预训练、微调、后训练、推理和评估 |
-| [多模态](Multimodal/) | 表征学习、跨模态对齐、融合与视觉语言模型 |
-| [强化学习](Reinforcement_Learning/) | MDP、价值/策略方法、优势与策略优化 |
-| [AI 综合编程](AI_Programming/) | 整合数学、数值计算、模型实现和调试的独立训练 |
-| [论文学习](Paper/) | 按主题或论文组织阅读、复盘和技术讨论 |
-| [Vibe Coding](Vibe_Coding/) | 独立的 AI 辅助编程学习与项目实践 |
-| [公共资源](Resources/) | 来源、官方入口、许可证及本地资源公开状态 |
+## 项目简介
 
-数据结构与算法题、竞赛编程不在本仓库管理范围。计算机基础以理解模型训练所需原理为限，不发展为完整软件开发或 AI Infra 路线；Agent 专题关注算法和评测，Vibe Coding 单独组织实践。
+**AI Algorithm Learning** 是一个持续维护的 AI 算法学习仓库，以 **原理理解 → 数学推导 → 手算与数值计算 → 独立实现 → 验证与复盘** 为学习主线，连接基础知识、经典模型与现代基础模型。
 
-## 建议学习顺序
+内容覆盖 Python 与科学计算、数学与优化、计算机基础、机器学习、深度学习、Transformer、大语言模型、多模态和强化学习，并通过 AI 综合编程训练跨知识点解决问题的能力。
+
+> **建设状态**：知识专题目录已建立，内容持续补充中。部分目录仅包含 `.gitkeep`；现有代码和 Notebook 是学习材料或草稿，不代表已独立实现、验证通过或完成学习。实际记录见 [学习进度](LEARNING_PROGRESS.md)。
+
+## 快速开始
+
+| 你的目标 | 推荐入口 |
+| :--- | :--- |
+| 建立完整知识体系 | 阅读 [学习路线](LEARNING_ROADMAP.md)，了解知识依赖、P0/P1/P2 优先级与掌握标准 |
+| 学习某个模型或方法 | 在下方 [知识体系](#知识体系) 中进入相应专题，结合公式、代码和 Notebook 学习 |
+| 练习数学推导与计算 | 从 [Mathematics](Mathematics/) 选择专题，完成推导、手算与小规模数值检验 |
+| 训练独立 AI 编程 | 进入 [AI_Programming](AI_Programming/)，围绕输入输出、数值稳定性和验证完成综合练习 |
+| 查找课程、教材与论文 | 使用 [资源索引](Resources/README.md)，查看官方来源与授权状态 |
+
+仓库按专题独立组织，尚无统一运行入口或依赖环境。运行具体文件前请先阅读内容，按该专题实际需要准备 Python、NumPy 或 PyTorch 环境。
+
+## 知识体系
+
+### Foundations · 基础能力
+
+| 模块 | 核心内容 | 目录 |
+| :--- | :--- | :--- |
+| Python 与科学计算 | 语言机制、对象与引用、NumPy 数组、PyTorch 张量与自动求导基础 | [Python_Basis](Python_Basis/) |
+| 数学与数值方法 | 线性代数、微积分、概率统计、数值分析、最优化、信息论 | [Mathematics](Mathematics/) |
+| 计算机基础 | CPU/GPU、内存与浮点、并发与并行、分布式训练与显存估算 | [Computer_Science_Basics](Computer_Science_Basics/) |
+
+### Models & Algorithms · 模型与算法
+
+| 模块 | 核心内容 | 目录 |
+| :--- | :--- | :--- |
+| 传统机器学习 | 回归、分类、树与集成、聚类、降维、泛化与模型评估 | [Machine_Learning](Machine_Learning/) |
+| 深度学习 | 神经网络、反向传播、损失、归一化、优化器、视觉与生成模型 | [Deep_Learning](Deep_Learning/) |
+| Transformer | Attention、位置编码、Encoder/Decoder、MQA/GQA、KV Cache | [Transformer](Transformer/) |
+| 大语言模型 | Tokenizer、模型架构、预训练、SFT、PEFT、MoE、后训练与推理 | [LLM](LLM/) |
+| 多模态基础模型 | 表征学习、对齐与融合、CLIP、JEPA、视觉语言模型与多模态生成 | [Multimodal](Multimodal/) |
+| 强化学习 | MDP、Bellman 方程、价值与策略方法、Actor-Critic、PPO | [Reinforcement_Learning](Reinforcement_Learning/) |
+
+### Practice & Reading · 实践与阅读
+
+| 模块 | 核心内容 | 目录 |
+| :--- | :--- | :--- |
+| AI 综合编程 | 矩阵与张量计算、数值稳定性、模型训练评估、梯度验证与调试 | [AI_Programming](AI_Programming/) |
+| 论文学习 | 按主题组织论文阅读、方法分析与技术讨论 | [Paper](Paper/) |
+| Vibe Coding | AI 辅助编程方法学习与项目实践 | [Vibe_Coding](Vibe_Coding/) |
+| 学习资源 | 官方课程、教材、原始论文、来源与许可证索引 | [Resources](Resources/) |
+
+以上为知识组织范围，并非已完成内容清单。数据结构刷题与竞赛编程不在本仓库范围；计算机基础服务于模型研发，Agent 专题侧重推理、规划、记忆与评测等算法知识。
+
+## 学习路线
 
 ```mermaid
 flowchart TD
-    A[Python / NumPy / PyTorch] --> B[数学与数值计算]
-    B --> C[传统机器学习]
-    B --> D[深度学习与训练]
-    E[计算机基础与浮点 / 并行] --> D
-    D --> F[Transformer]
-    F --> G[LLM]
-    F --> H[多模态]
-    B --> I[强化学习]
-    I --> J[LLM 后训练]
-    G --> J
-    C --> K[AI 综合编程]
-    D --> K
-    F --> K
+    PY["Python · NumPy · PyTorch"] --> ML["机器学习"]
+    MA["线性代数 · 微积分 · 概率统计"] --> ML
+    MA --> NUM["数值分析 · 最优化 · 信息论"]
+    PY --> DL["深度学习"]
+    ML --> DL
+    NUM --> DL
+    CS["计算机基础 · 浮点 · 并行计算"] --> DL
+    DL --> TR["Transformer"]
+    TR --> LLM["大语言模型"]
+    TR --> MM["多模态基础模型"]
+    MA --> RL["强化学习"]
+    DL --> RL
+    RL --> POST["LLM 后训练"]
+    LLM --> POST
+    ML -.-> AI["AI 综合编程 · 验证与复盘"]
+    DL -.-> AI
+    TR -.-> AI
+
+    classDef foundation fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a;
+    classDef model fill:#f0fdfa,stroke:#14b8a6,color:#134e4a;
+    classDef practice fill:#fffbeb,stroke:#f59e0b,color:#78350f;
+    class PY,MA,NUM,CS foundation;
+    class ML,DL,TR,LLM,MM,RL,POST model;
+    class AI practice;
 ```
 
-按知识依赖推进，也可围绕具体模型同步复习数学。论文阅读贯穿各阶段，Vibe Coding 独立实践。不绑定日期，不要求先完成所有传统 ML 再进入 Transformer。
+箭头表示建议的知识依赖，虚线表示可结合对应阶段开展的编程训练。可以围绕具体模型同步补齐数学与计算机基础；论文阅读贯穿学习过程，Vibe Coding 独立开展。详细优先级、推导要求和掌握标准见 [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md)。
 
-## 如何使用
+## 已有内容入口
 
-1. **理解**：说明问题、假设、设计动机和方法差异，画结构并标注张量维度。
-2. **推导与手算**：补齐公式来由，用小矩阵、概率问题或迭代步骤手算检验。
-3. **独立实现**：手撕时先使用提示、最小框架和 TODO，核心逻辑由学习者完成；需要时再查看明确标识的参考答案。
-4. **综合计算**：在 AI_Programming 中整合数据、计算、训练或评估，引用已有专题，不复制三份相同实现。
-5. **验证与复盘**：检查参考值、边界、稳定性、必要的梯度和复杂度，再更新进度；区分资料、参考代码和独立成果。
+以下入口包含现有代码或 Notebook，便于开始浏览。**列出文件仅说明材料存在，未在此声明代码正确性或学习完成状态。**
 
-主要资源从 [Python 官方教程](https://docs.python.org/3/tutorial/)、[Mathematics for Machine Learning](https://mml-book.github.io/)、[CS229](https://cs229.stanford.edu/)、[D2L](https://d2l.ai/)、[PyTorch Tutorials](https://docs.pytorch.org/tutorials/) 开始；按模块选择一套主资源，其他资源按需查阅。详细官方入口和使用边界见[资源索引](Resources/README.md)。
+| 方向 | 代表性学习材料 |
+| :--- | :--- |
+| 数学与机器学习 | [SVD](Mathematics/Linear_Algebra/Matrix_Decomposition/SVD/SVD.py) · [线性回归](Machine_Learning/Linear_Regression/Linear_Regression.py) · [PCA](Machine_Learning/PCA/PCA.py) |
+| 深度学习 | [U-Net](Deep_Learning/UNet/UNet.py) · [ViT](Deep_Learning/ViT/ViT.ipynb) · [Cross Entropy](Deep_Learning/Loss_Function/CrossEntropyLoss/CrossEntropyLoss.ipynb) |
+| Transformer | [Attention](Transformer/Attention/Attention.ipynb) · [Transformer](Transformer/Transformer/transformer.py) · [正弦位置编码](<Transformer/Positional_Encoding/Sinusoidal_Encoding/Sinusoidal Positional Encoding.ipynb>) |
+| 大语言模型 | [GPT-2](LLM/Model_Architecture/GPT/GPT2.py) · [LoRA](LLM/PEFT/LoRA/lora.ipynb) |
+| 强化学习 | [Q-Learning](Reinforcement_Learning/Q_Learning/Q_learning.py) |
+
+## 学习与实践方式
+
+| 环节 | 关注的问题 | 建议产出 |
+| :--- | :--- | :--- |
+| 理解原理 | 为什么提出该方法？有哪些假设、适用条件和局限？ | 概念、结构与方法对比 |
+| 推导与手算 | 公式如何得到？梯度、维度、约束和边界是否明确？ | 推导过程、小矩阵或概率手算例题 |
+| 独立实现 | 能否通过基础运算实现核心逻辑？ | 自己完成的核心代码与实现说明 |
+| 综合编程 | 能否组合数据处理、模型计算、训练和评估？ | 输入输出明确的完整计算练习 |
+| 验证与复盘 | 数值是否稳定？梯度是否正确？复杂度如何？ | 小输入对照、边界检查与错误分析 |
+
+手撕训练默认使用提示、最小框架与 TODO，先独立完成，再按需查看参考实现。评审优先沿原始思路分析，不直接覆盖学习者的代码。学习记录分别标注资料、理论、推导、独立实现、验证与复习，详见 [协作规范](AGENTS.md)。
+
+<details>
+<summary><strong>专题文件如何组织？</strong></summary>
+
+每个知识点、模型或方法使用独立目录，按实际需要添加文件：
+
+```text
+Deep_Learning/Normalization/LayerNorm/
+├── LayerNorm.md             # 原理、推导、例题与复盘
+├── LayerNorm.py             # 算法实现
+├── LayerNorm_practice.py    # 独立手撕练习
+├── LayerNorm_reference.py   # 明确需要时保存的参考实现
+├── LayerNorm.ipynb          # 交互实验与可视化
+└── Image/                  # 必要配图
+```
+
+以上是命名示例，不表示这些文件已经存在。无需为每个专题同时创建所有文件；尚无内容的目录用 `.gitkeep` 保留。跨专题通过相对链接关联，避免重复存储相同实现与资源。
+
+完整目录和维护说明见 [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)。
+
+</details>
+
+## 主要学习资源
+
+按模块选择少量主资源，结合专题练习学习；完整入口与第三方资源状态见 [资源索引](Resources/README.md)。
+
+| 学习方向 | 主资源入口 |
+| :--- | :--- |
+| Python 与科学计算 | [Python 官方教程](https://docs.python.org/3/tutorial/) · [NumPy 文档](https://numpy.org/doc/) · [PyTorch Tutorials](https://docs.pytorch.org/tutorials/) |
+| 数学基础 | [Mathematics for Machine Learning](https://mml-book.github.io/) |
+| 机器学习 | [Stanford CS229](https://cs229.stanford.edu/) |
+| 深度学习 | [Dive into Deep Learning](https://d2l.ai/) |
 
 ## 维护与贡献
 
-新增内容放入已有学科/专题目录，使用简明笔记、小输入示例和真实验证记录。贡献应说明问题、思路、来源、文件归属和执行过的检查；不以生成代码或历史输出代替掌握证据。不提交数据集、私人资料、凭据或未确认再分发许可的材料。
+欢迎通过 Issue 讨论学习材料、指出问题，或通过 Pull Request 补充推导、示例与验证。提交时请说明修改目的、文件归属、参考来源，以及实际执行过的检查；未验证的内容应明确标注。
 
-当前仅完成本地公开准备，尚未创建本项目远程仓库。已有嵌套 Git 仓库与第三方资源仍需后续处理，不能把本地全部目录直接当作可发布内容。
+新增内容优先沿用已有专题目录，保持实现简洁。请勿提交凭据、私人资料、大型数据、训练产物或未经许可的第三方材料。本地保留的部分资料和项目已由 `.gitignore` 排除，因此本地内容与公开仓库可能不同。
 
-## 许可证状态
+## 许可证与第三方资源
 
-**待确认，尚未添加 LICENSE。** 原创代码可考虑 MIT，原创笔记可考虑 CC BY 4.0，最终需权利人确认；未对现有代码、笔记或第三方资料作自动授权。第三方内容应独立遵守原许可与署名要求，详见[许可证说明](Resources/README.md#license-status)。
+**许可证待确认，当前尚未添加 LICENSE。** 原创代码可考虑 MIT，原创笔记可考虑 CC BY 4.0，最终授权范围需由权利人确认。
+
+第三方代码、教材、论文、语料与图片分别遵循其原始许可；收集或下载不等于获得转载授权。来源或再分发资格未确认的材料保留在本地，公开入口优先使用官方链接。详情见 [资源与许可证索引](Resources/README.md#license-status)。
