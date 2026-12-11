@@ -11,11 +11,15 @@
 
 Python/数组工具与基础数学 → 统计建模/传统 ML → 深度学习与训练 → Transformer → LLM 与多模态；概率与优化 → RL → 模型后训练。计算机基础、数值精度与并行计算支持训练理解。AI 综合编程贯穿全过程，论文阅读同步进行，Vibe Coding 独立实践。
 
-本路线不安排数据结构题、竞赛编程、个人科研或具体求职事项，也不要求先学完所有模块才推进下一阶段。
+本路线不安排数据结构题、竞赛编程、个人科研或具体求职事项，也不要求先学完所有模块才推进下一阶段。不新增大模型数据工程方向；Tokenizer、Dataset/DataLoader、Padding、Attention Mask、Chat Template 与 Label Mask 只作为训练必需基础。
+
+增量依赖：PyTorch 执行机制 + GPU/集合通信基础 → 分布式训练与效率 → 训练框架实践；Transformer/LLM + KV Cache → 推理优化与框架 → 压缩与性能对照。LLM/VLM 评测贯穿模型训练与后训练。CS336 为大模型系统学习的重要主线，跳过数据工程专项；第 14—23 节细化新增训练、推理及工程能力，不替代前面的数学与算法基础。
 
 ## 1. Python、NumPy 与 PyTorch 基础
 
 目录：[Python_Basis](Python_Basis/)。
+
+PyTorch 采用独立任务驱动路线：[模块首页](Python_Basis/PyTorch/README.md)、[六阶段专项规划](Python_Basis/PyTorch/LEARNING_ROADMAP.md)、[专项进度](Python_Basis/PyTorch/LEARNING_PROGRESS.md)。先推导 Shape，再做 API 实验和独立练习，不重复其他学科的模型手撕。
 
 | 维度 | 学习要求 |
 |---|---|
@@ -48,14 +52,14 @@ Python/数组工具与基础数学 → 统计建模/传统 ML → 深度学习�
 
 主资源按分支选择一套：[MML](https://mml-book.github.io/)（总体数学）、[MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)（线代）、[MIT 多元微积分](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)、[MIT 18.05](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/)（概率统计）、[MIT 18.330](https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/)（数值分析）、[EE364A](https://web.stanford.edu/class/ee364a/)（凸优化）、[MIT 6.441](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/)（信息论）。数值实现参考 [NumPy](https://numpy.org/doc/stable/user/)，不要求同时完整学习所有课程。
 
-## 3. 计算机基础、并行与分布式训练
+## 3. 计算机基础与并行计算原理
 
 目录：[Computer_Science_Basics](Computer_Science_Basics/)。
 
 | 维度 | 学习要求 |
 |---|---|
 | 学习目标 | 能从硬件、精度、并行和通信角度理解训练行为与资源需求。 |
-| 核心知识与优先级 | P0：CPU/GPU、内存/缓存、浮点与有效精度、进程/线程、并发/并行、Amdahl 定律、混合精度、梯度累积、显存估算。<br>P1：SIMD/SIMT、多进程、DP/TP/PP/EP、collectives、ZeRO/FSDP、梯度检查点。<br>P2：按任务深入通信计算重叠和扩展效率，不要求 CUDA kernel、内核或推理引擎开发。 |
+| 核心知识与优先级 | P0：CPU/GPU、内存/缓存、浮点与有效精度、进程/线程、并发/并行、Amdahl 定律、collectives 数学含义、FLOPs 与存储计算。<br>P1：SIMD/SIMT、GPU 架构、互连、Roofline 与计算/访存瓶颈。<br>P2：CUDA kernel 编程；不扩展内核或底层硬件开发。分布式策略与训练效率统一归 LLM_Engineering，第 16、18 节展开。 |
 | 理论与推导 | 推导加速比上界、有效 batch、参数/梯度/优化器状态内存和简单通信量；区分并行维度。 |
 | 独立实现 | 用小型纯 Python/张量示例说明分块、累积和精度；模拟 collective 的数学含义，不把多卡运行列为默认要求。 |
 | 数学计算与综合练习 | 手算 FP32/FP16/BF16 存储、显存预算和不同并行切分；分析通信成为瓶颈的条件。 |
@@ -97,7 +101,7 @@ Python/数组工具与基础数学 → 统计建模/传统 ML → 深度学习�
 | 维度 | 学习要求 |
 |---|---|
 | 学习目标 | 从矩阵计算和序列建模理解注意力、位置机制及架构。 |
-| 核心知识与优先级 | P0：Scaled Dot-Product、Self/Cross/Multi-Head Attention、causal/padding mask、正弦/RoPE、FFN、Pre/Post-Norm、Encoder/Decoder 和 KV Cache 原理。<br>P1：MQA/GQA、learnable/relative/ALiBi 位置编码、缓存实现、FlashAttention 分块与 IO 思想。<br>P2：按研究问题深入长上下文或高效注意力，不要求 GPU kernel。 |
+| 核心知识与优先级 | P0：Scaled Dot-Product、Self/Cross/Multi-Head Attention、causal/padding mask、正弦/RoPE、FFN、Pre/Post-Norm、Encoder/Decoder、GQA、KV Cache、FlashAttention 的 Online Softmax/分块/IO-aware 原理。<br>P1：MQA/MLA、learnable/relative/ALiBi、Linear/Sparse/Sliding Window Attention、QK Normalization、长上下文与缓存实现。<br>P2：针对问题深入高效注意力；CUDA/Triton kernel 归 LLM_Engineering/Kernel_Optimization 选学。 |
 | 理论与推导 | 标注 B/H/L/D 维度；说明缩放因子、mask 语义和位置关系；分开计算投影成本、注意力成本和缓存空间。 |
 | 独立实现 | 基础运算实现 Attention、MHA、mask、位置编码、Block；缓存实现对照无缓存输出，保留已有综合 Notebook。 |
 | 数学计算与综合练习 | 手算小 Q/K/V 注意力和 mask；比较不同序列长度、全 mask 约定、prefill/decode、KV 头数与内存。 |
@@ -111,12 +115,14 @@ Python/数组工具与基础数学 → 统计建模/传统 ML → 深度学习�
 | 维度 | 学习要求 |
 |---|---|
 | 学习目标 | 连贯理解分词、模型架构、训练、适配、后训练、生成与评估。 |
-| 核心知识与优先级 | P0：BPE/Tokenizer、BERT/GPT/LLaMA、NTP/MLM、SFT 与 label mask、LoRA、MoE 路由、文本采样和评估。<br>P1：WordPiece/SentencePiece、T5/Qwen/DeepSeek、scaling、其他 PEFT、负载均衡、reward model、RLHF/DPO/GRPO、推理和 Agent 算法。<br>P2：按具体任务深入推理、规划、记忆与 Agentic RL。 |
+| 核心知识与优先级 | P0：BPE/Tokenizer、BERT/GPT/LLaMA、NTP/MLM、SFT 与 label mask、LoRA、MoE 路由、Scaling Law 基础、文本采样、Reward Model、RLHF/PPO/DPO/GRPO 和评测。<br>P1：WordPiece/SentencePiece、T5/Qwen/DeepSeek、Multi-Token Prediction、Continued Pretraining、其他 PEFT、负载均衡、RLVR、蒸馏、Chain of Thought、Test-Time Scaling、Verifier。<br>P2：按具体任务深入推理、规划、记忆与 Agentic RL。 |
 | 理论与推导 | 推导 token 似然与 shifted CE、LoRA 低秩参数量、路由归一化、偏好目标和 reference policy 的作用。 |
 | 独立实现 | 小型 GPT、BPE、LoRA Linear、Top-K Router、SFT mask、采样和后训练核心目标；不搭工业级 RLHF 或 Agent 应用框架。 |
 | 数学计算与综合练习 | 手算 tokenizer 合并、有效 loss token、LoRA 参数量、MoE 加权与采样分布；设计数据污染、评估与消融分析。 |
 | 掌握标准 | 能解释完整生命周期并独立完成核心组件，验证冻结/初始化、mask、梯度及停止条件，不背参数排行榜。 |
 | 主资源与补充 | 主：[CS336](https://cs336.stanford.edu/)、[HF LLM Course](https://huggingface.co/learn/llm-course/)；原论文：[LoRA](https://arxiv.org/abs/2106.09685)、[DPO](https://arxiv.org/abs/2305.18290)、[DeepSeekMath / GRPO](https://arxiv.org/abs/2402.03300)。 |
+
+LLM 后训练专项归 [Post_Training](LLM/Post_Training/)：区分 Policy、Reference、Reward、Value Model；画出 Rollout → Reward → Advantage/GAE → Policy Update，手算 Importance Sampling、Clipping 与 KL 项，推导 PPO/DPO/GRPO 的核心目标并比较监督信号、参考策略、优势估计及适用条件。RLVR 侧重可验证奖励，不能直接当作与 PPO/GRPO 互斥的优化器；分析奖励归一化、长度偏差、训练稳定性与 Reward Hacking。通用 PPO 推导引用 [RL/PPO](Reinforcement_Learning/PPO/)，LLM 应用放 [LLM/PPO](LLM/Post_Training/PPO/)。蒸馏基础损失引用 [Knowledge_Distillation](Deep_Learning/Loss_Function/Knowledge_Distillation/)，LLM 蒸馏放 [Distillation](LLM/Post_Training/Distillation/)。
 
 ## 8. 多模态与视觉基础模型
 
@@ -201,6 +207,161 @@ Python/数组工具与基础数学 → 统计建模/传统 ML → 深度学习�
 | 综合练习 | 核对一份代码/论文/教材/数据的来源与分发范围，区分可阅读、可修改、可再分发和来源未知 |
 | 掌握标准 | 能追溯资源、保留应有署名/许可，未确认内容保持本地，不用根许可证重新授权第三方 |
 | 资源 | [资源与许可证索引](Resources/README.md) 提供已核验官方入口与许可文件；缺失出处标待核验 |
+
+<a id="pytorch-advanced"></a>
+## 14. PyTorch 专项编程与执行机制
+
+目录：[Python_Basis/PyTorch](Python_Basis/PyTorch/README.md)。按 01 张量基础 → 02 张量计算 → 03 Autograd → 04 模型与训练 → 05 进阶机制组织，06 综合练习穿插进行，共 49 个专题。逐专题 API、练习、错误与验收标准集中于 [专项路线](Python_Basis/PyTorch/LEARNING_ROADMAP.md)，学习证据写入 [专项进度](Python_Basis/PyTorch/LEARNING_PROGRESS.md)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 能解释张量布局、计算图、模块状态与训练执行过程，并定位梯度、精度、device 和显存问题。 |
+| 核心知识与优先级 | P0：Tensor Shape/Stride/Device/Dtype、广播、einsum、view/reshape/transpose/contiguous、Autograd、Module/Parameter/Buffer/state_dict、Dataset/DataLoader、训练循环与 checkpoint。P1：Custom Autograd、CUDA Memory、GPU 异步执行、Profiler、torch.compile 基础。P2：复杂计算图、编译器与底层源码。 |
+| 理论要求 | 区分 view 与复制、叶子张量与计算图、梯度累积与清零、train/eval 与 no_grad；解释同步点、allocated/reserved memory 与编译边界。 |
+| 数学与推导 | 手算 stride/索引偏移、广播后形状、链式求导和梯度归约；估算张量字节与中间激活存储。 |
+| 独立实现与实践 | 独立完成张量布局、最小前反向、自定义梯度的小例子和原生训练流程；框架实践比较 state_dict 保存/恢复。只在后续任务授权时执行。 |
+| 验收标准 | 能解释非 contiguous 报错与梯度缺失；小输入值/梯度与参考一致，恢复后输出与优化器状态可核对，不用 shape 正确代替数值验证。 |
+| 推荐资源 | 主：PyTorch Tutorials；分布式接口按安装版本查阅。入口集中见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 15. GPU 与高性能计算基础
+
+目录：[GPU_Architecture](Computer_Science_Basics/GPU_Architecture/)、[CUDA_Basics](Computer_Science_Basics/CUDA_Basics/)、[Performance_Analysis](Computer_Science_Basics/Performance_Analysis/)、[Collective_Communication](Computer_Science_Basics/Parallel_Computing/Collective_Communication/)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 从执行、访存、通信和计算量解释模型瓶颈，先形成计算原理，再选学底层优化。 |
+| 核心知识与优先级 | P0：FLOPs、带宽、字节数、AllReduce/AllGather/ReduceScatter/All-to-All 的语义。P1：SM/Warp、SIMD/SIMT、Tensor Core、HBM/SRAM/Cache、NVLink/PCIe、线程/块/网格、算术强度与 Roofline。P2：CUDA kernel 编程。 |
+| 理论要求 | 解释计算受限、访存受限和通信瓶颈；区分硬件峰值、有效利用率与端到端加速比。集合通信基础不复制到工程目录。 |
+| 数学与推导 | 手算矩阵乘 FLOPs/读写字节、算术强度、Roofline 上界与 Amdahl 上界；在明确算法/拓扑假设下估算 collective 通信量。 |
+| 独立实现与实践 | 用小数组模拟集合通信与分块，标注每个 rank 的输入/输出；GPU kernel 仅 P2，不能将 CPU 模拟记为 GPU 性能实验。 |
+| 验收标准 | 给定矩阵/硬件带宽与峰值，能做有单位的成本估算并解释假设；能画 collective 数据流及模型性能瓶颈。 |
+| 推荐资源 | 主：CS336 系统部分、NVIDIA CUDA Programming Guide；补充：How to Scale Your Model（TPU 视角需核对 GPU 假设）。见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 16. 分布式训练
+
+目录：[LLM_Engineering/Distributed_Training](LLM_Engineering/Distributed_Training/)。通信原理引用 [计算机基础](Computer_Science_Basics/Parallel_Computing/Collective_Communication/)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 理解模型、数据、梯度和优化器状态如何分布，能选择小规模任务的并行方案。 |
+| 核心知识与优先级 | P0：DP/DDP、TP/PP、FSDP、ZeRO 1/2/3、Rank/Local Rank/World Size/Process Group、梯度同步、采样与 checkpoint。P1：EP/SP/CP、Hybrid Parallelism、Micro-batch/Pipeline Bubble、通信计算重叠。P2：深入 NCCL 机制和框架底层。 |
+| 理论要求 | 比较复制、切分与分片，各阶段数据流/通信模式及适用条件；区分 SP/CP 的框架定义、FSDP 的具体实现版本。 |
+| 数学与推导 | 手算有效 batch、梯度平均、各类状态的分片显存、TP 张量形状、简化 PP bubble 与通信成本；明确假设及额外 buffer。 |
+| 独立实现与实践 | 后续使用原生 PyTorch 写最小 DDP，并做 FSDP/DeepSpeed 对照；独立写同步/归约核心示例，框架使用不等于从零实现框架。 |
+| 验收标准 | 与单卡基准匹配全局 batch、初始化和损失口径，比较参数/梯度容差，检查重复采样、rank 日志与恢复；硬件不足记未执行，不默认启动多卡。 |
+| 推荐资源 | 主：PyTorch Distributed、CS336；进阶：Megatron-LM、DeepSpeed。见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 17. 大模型训练框架
+
+目录：[Training_Frameworks](LLM_Engineering/Training_Frameworks/)。算法原理仍归 [LLM](LLM/)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 能把训练目标映射到框架配置，理解框架职责和组合边界，而不是只运行脚本。 |
+| 核心知识与优先级 | P0：Transformers、PEFT、TRL、DeepSpeed 基础。P1：Accelerate、Megatron-LM、verl、LLaMA-Factory、OpenRLHF。P2：复杂框架底层源码与执行调度。 |
+| 理论要求 | 解释模型加载、优化器、分布式包装、训练器、checkpoint/adapter 与 rollout 的关系；保留 Chat Template、Padding、Mask、Dataset/DataLoader 基础。 |
+| 数学与推导 | 核对 shifted labels、有效 loss token、序列/样本/全局 loss 归约、LoRA 参数量及后训练 log-prob；说明框架默认值对目标的影响。 |
+| 独立实现与实践 | 先建立原生训练小基准，再用 Transformers+PEFT 做 LoRA SFT，TRL 做 DPO 或 GRPO；选一种分片框架复核显存。版本与依赖后续任务再选，不本次安装。 |
+| 验收标准 | 能解释关键配置与冻结参数，核对 loss mask、保存恢复和模型合并；区分独立组件、框架调用和参考代码，不把“脚本启动成功”记为算法正确。 |
+| 推荐资源 | 主：HF LLM Course、Transformers/PEFT/TRL 官方文档；进阶：DeepSpeed、Megatron-LM、verl。见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 18. 大模型训练优化
+
+目录：[Training_Optimization](LLM_Engineering/Training_Optimization/)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 在数值行为可解释的前提下分析训练速度、显存和稳定性的取舍。 |
+| 核心知识与优先级 | P0：Mixed Precision、Gradient Accumulation、Gradient Checkpointing、Memory Estimation、Training Stability。P1：Training Throughput、重计算策略、性能对照。P2：底层算子与复杂图优化。 |
+| 理论要求 | 区分 FP16/BF16、loss scaling、激活重计算、参数/梯度/优化器/激活/临时 buffer；理解 NaN、梯度爆炸、溢出和恢复策略。 |
+| 数学与推导 | 计算参数和训练 FLOPs、优化器状态字节、累积后的 loss 缩放与有效 batch；按精度/分片/激活生命周期估算峰值显存，区分理论下界与实测。 |
+| 独立实现与实践 | 先写训练循环，再逐项加入混合精度、累积、重计算；固定目标与有效 batch 做对照；性能结果归实验记录，不复制算法专题。 |
+| 验收标准 | 报告梯度/损失偏差、峰值显存、tokens/s 及完整测试条件，解释速度/内存变化；checkpoint 恢复后状态可核对。 |
+| 推荐资源 | 主：PyTorch Tutorials 与 CS336；框架补充：DeepSpeed。见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 19. 大模型推理机制与优化
+
+目录：[Inference_Optimization](LLM_Engineering/Inference_Optimization/)、[Inference_Frameworks](LLM_Engineering/Inference_Frameworks/)。采样原理归 [LLM/Inference](LLM/Inference/)，缓存算法归 [Transformer/KV_Cache](Transformer/KV_Cache/)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 理解自回归生成的执行成本，分析缓存、调度和并发下的延迟/吞吐量取舍。 |
+| 核心知识与优先级 | P0：Prefill/Decode、KV Cache 管理、vLLM 基本使用。P1：PagedAttention、Continuous Batching、Prefix Caching、Speculative Decoding、Distributed Inference、SGLang；llama.cpp 作为可选框架对照。P2：TensorRT-LLM 与引擎底层。 |
+| 理论要求 | 区分 prefill/decode 的计算特征，解释分页、缓存复用/失效、调度公平性与推测接受机制；FlashAttention 算法在 Transformer，kernel 优化在工程模块。 |
+| 数学与推导 | 手算 KV Cache 字节与 GQA/MLA 的影响、token 步进成本；分析 prefill/decode FLOPs、显存带宽及并发限制，解释推测解码保持目标分布所需条件。 |
+| 独立实现与实践 | 先验证缓存与无缓存输出、greedy/采样与停止条件，再用 vLLM 测试；P1 对照调度/缓存策略，不要求重写完整引擎。 |
+| 验收标准 | 固定模型、精度、长度分布和并发，先核对生成行为，再记录吞吐、TTFT/TPOT、尾延迟与显存；不能只报单请求最高速度。 |
+| 推荐资源 | 主：CS336、vLLM 官方文档；进阶：SGLang、How to Scale Your Model。见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 20. 模型压缩与量化
+
+目录：[Model_Compression](LLM_Engineering/Model_Compression/)。蒸馏方法归 [LLM/Post_Training/Distillation](LLM/Post_Training/Distillation/)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 解释模型体积、精度、访存、硬件支持和实际速度之间的关系。 |
+| 核心知识与优先级 | P0：量化基础、scale/zero-point、weight-only 与 weight/activation 区别、PTQ/QAT 概念。P1：INT8/INT4/FP8、分组/逐通道、GPTQ/AWQ、剪枝基础。P2：压缩 kernel 与底层实现。 |
+| 理论要求 | 比较整数与浮点低精度、校准误差、离群值、剪枝结构和精度退化；只保留必要校准概念，不扩展数据工程。 |
+| 数学与推导 | 推导量化/反量化、舍入与饱和误差，估算含 scales/zero-points 的存储成本；解释低位宽不保证端到端加速。 |
+| 独立实现与实践 | 基础运算实现小张量量化/反量化；后续选择一个真实框架做精度与性能对照，不能直接调用待考查的高级量化 API 完成手撕。 |
+| 验收标准 | 同时记录误差/任务指标、模型存储、显存、延迟与吞吐；报告校准条件、硬件与 kernel 支持，不只比较文件大小。 |
+| 推荐资源 | 主：CS336、相关推理框架官方量化文档；GPTQ/AWQ 原论文及特定后端入口后续核验补录，见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 21. 性能分析与 Benchmark
+
+目录：[Profiling_and_Benchmarking](LLM_Engineering/Profiling_and_Benchmarking/)。理论成本引用 [Performance_Analysis](Computer_Science_Basics/Performance_Analysis/)，算子优化选学归 [Kernel_Optimization](LLM_Engineering/Kernel_Optimization/)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 能定义公平测量协议，用证据定位计算、访存、通信或调度瓶颈。 |
+| 核心知识与优先级 | P0：训练/推理 FLOPs、参数量/显存估算、延迟/吞吐与计时边界。P1：PyTorch Profiler、训练/推理/显存 profiling、TTFT/TPOT、MFU。P2：Triton/CUDA kernel profiling、融合与 tiling 深入。 |
+| 理论要求 | 区分异步提交和 GPU 完成、warm-up/编译与稳态、峰值与持续值；定义 TTFT/TPOT、分位数、并发、MFU 分子/分母口径。 |
+| 数学与推导 | 根据公开假设计算训练/推理 FLOPs、tokens/s、MFU 与 Roofline，区分前向/反向、重计算及稀疏激活参数；分析误差来源。 |
+| 独立实现与实践 | 后续编写最小基准，加入预热、同步与重复测量，读取 timeline 定位候选瓶颈，再一次只改变一个因素。 |
+| 验收标准 | 记录硬件/卡数、系统和软件版本、模型、精度、batch、输入/输出长度、并发、测试边界、预热与波动；保留失败结果，不虚构加速比。 |
+| 推荐资源 | 主：PyTorch Tutorials 的 profiler、CS336；分析补充：How to Scale Your Model，P2：CUDA/Triton。见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 22. LLM 与 VLM 模型评测
+
+目录：[LLM/Evaluation](LLM/Evaluation/)、[Multimodal/Evaluation](Multimodal/Evaluation/)。VLM 架构与训练归 [Vision_Language_Training](Multimodal/Vision_Language_Training/)，视频归 [Video_Understanding](Multimodal/Video_Understanding/)。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 建立可复核的评测协议，区分模型质量、推理性能与评估器偏差。 |
+| 核心知识与优先级 | P0：Perplexity、知识/推理/代码评测、幻觉、VQA、MMMU/MMBench/MathVista、视觉幻觉、LLM-as-a-Judge 基础。P1：judge 偏差、一致性、跨域和多样本统计。P2：针对研究问题深入鲁棒评测。 |
+| 理论要求 | 解释 prompt/template、few-shot、解码、输出解析、样本过滤与任务版本对结果的影响；VLM 关联视觉编码器、projector、视觉 token 化、预训练/SFT/RL。 |
+| 数学与推导 | 推导 token NLL 到 perplexity、序列/样本加权与有效 mask；手算 accuracy、pass@k 口径，分析样本数和不确定性。 |
+| 独立实现与实践 | 独立实现指标和小样本解析；框架实践使用 LM Evaluation Harness/VLMEvalKit，检查 chat template/label mask、特殊 token、视觉输入与评分配置。 |
+| 验收标准 | 固定模型/任务版本、prompt、精度、采样、种子及评分方式；说明泄漏与污染风险、judge 来源及失败样本。质量与速度分别报告。 |
+| 推荐资源 | 主：两个官方评测仓库，模型训练补充：Transformers/TRL、CS336。各 benchmark 原始数据许可与细分入口后续逐项核验，见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+## 23. 综合模型研发实践
+
+目录：[AI_Programming](AI_Programming/)。原有数学、统计、矩阵与模型综合练习继续保留，新实践是组合与验收，不重复复制理论专题的代码。
+
+| 维度 | 要求 |
+|---|---|
+| 学习目标 | 从核心组件走向可解释、可验证的小规模模型研发闭环，区分手撕能力与框架集成能力。 |
+| 核心知识与优先级 | P0：Mini-GPT、原生 PyTorch 单卡训练、LLM 预训练/SFT/后训练、VLM 训练评测、基础推理实践。P1：分布式训练、压缩、profiling 与跨框架对照。P2：按瓶颈选学 kernel/引擎源码。 |
+| 理论要求 | 先明确目标、输入输出、张量形状、损失和验证协议；把模型架构、训练策略与运行框架分开解释。 |
+| 数学与推导 | 复核关键梯度、有效 loss token、参数量、FLOPs、显存、有效 batch 与推理成本，对照手算和小规模数值结果。 |
+| 独立实现与实践 | 从 TODO 独立写核心逻辑；框架实践先读配置与实现原理，再组合训练器和推理引擎。每项实验单独授权，不默认下载模型/数据或占用 GPU。 |
+| 验收标准 | 有可复核的正确性基准、边界/梯度、保存恢复、质量与性能记录；写明独立完成范围、引用与未执行项，不以目录或历史输出证明完成。 |
+| 推荐资源 | 主：CS336、PyTorch Tutorials；按任务选择 PEFT/TRL、DeepSpeed、vLLM 和评测工具，完整入口见 [资源索引](Resources/README.md#llm-engineering-resources)。 |
+
+| 实践目录 | 后续任务与验收重点 |
+|---|---|
+| [Mini_GPT](AI_Programming/Mini_GPT/) | 从零实现小型 GPT，验证因果性/梯度并完成最小训练闭环 |
+| [PyTorch_Training_Practice](AI_Programming/PyTorch_Training_Practice/) | 单卡训练、验证、优化器与 checkpoint 恢复 |
+| [Distributed_Training_Practice](AI_Programming/Distributed_Training_Practice/) | DDP 对照单卡；选择 DeepSpeed 或 FSDP 比较训练优化 |
+| [LLM_Pretraining_Practice](AI_Programming/LLM_Pretraining_Practice/) | 最小 NTP 训练与 token loss/计算预算核对 |
+| [LLM_SFT_Practice](AI_Programming/LLM_SFT_Practice/) | Transformers+PEFT LoRA SFT，核对冻结、mask 与恢复 |
+| [LLM_Post_Training_Practice](AI_Programming/LLM_Post_Training_Practice/) | TRL DPO 或 GRPO，小样本核对目标、reward 与稳定性 |
+| [VLM_Training_Practice](AI_Programming/VLM_Training_Practice/) | 小规模开源 VLM 微调，验证视觉 token/projector、冻结策略及评价 |
+| [Inference_Practice](AI_Programming/Inference_Practice/) | vLLM 推理与缓存/调度性能测试 |
+| [Model_Compression_Practice](AI_Programming/Model_Compression_Practice/) | 不同精度、量化方法的质量、显存和速度对照 |
+| [Profiling_Practice](AI_Programming/Profiling_Practice/) | 训练显存/FLOPs/吞吐、推理延迟与瓶颈分析 |
+| [Model_Evaluation_Practice](AI_Programming/Model_Evaluation_Practice/) | 固定任务协议完成 LLM/VLM 评测与失败分析 |
 
 ## 实施与记录方式
 

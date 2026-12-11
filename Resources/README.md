@@ -26,13 +26,44 @@
 
 ## 代表原始论文
 
+新增训练、推理与评测资源见下方的 [大模型工程资源](#llm-engineering-resources)，框架文档只在该索引集中维护。
+
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)：Transformer 原始架构。
 - [LoRA](https://arxiv.org/abs/2106.09685)：低秩适配。
 - [CLIP](https://arxiv.org/abs/2103.00020)：图文表征与对比目标。
 - [PPO](https://arxiv.org/abs/1707.06347)：策略优化。
 - [DPO](https://arxiv.org/abs/2305.18290)、[DeepSeekMath / GRPO](https://arxiv.org/abs/2402.03300)：LLM 后训练。
-  
+
 这些链接用于阅读和出处标注；不据 arXiv 可访问性推定 PDF 可随仓库再分发。其他具体论文链接核验后再补，不编造未核实地址。
+
+<a id="llm-engineering-resources"></a>
+## 大模型训练、推理与评测资源
+
+入口核验日期：2026-12-10。以下官方入口已访问；只索引，不下载资料、不复制教程或上游代码。访问成功不等于在本机完成兼容性测试，文档应切换到实际安装版本；代码、文档、模型、数据及图片的许可证需分别核对，本次没有替第三方作再授权。
+
+**学习主线**：以 CS336 串联模型架构、训练、Scaling Law、GPU/并行、推理、评测与后训练，暂跳过其数据清洗、去重、合成与数据处理平台专项。训练仍需掌握 Tokenizer、Dataset/DataLoader、Padding、Attention Mask、Chat Template 和 Label Mask。
+
+| 资源与官方入口 | 优先级与用途 | 来源与使用边界 |
+|---|---|---|
+| [Stanford CS336](https://cs336.stanford.edu/) | P0 主线；P1 系统与扩展内容 | Stanford 官方课程；各年度内容可能不同，按本仓库学习范围选课 |
+| [PyTorch Tutorials](https://docs.pytorch.org/tutorials/) | P0 张量、autograd、训练闭环；P1 profiler/compile | PyTorch 官方教程；不自动执行示例或下载模型 |
+| [PyTorch Distributed](https://docs.pytorch.org/docs/stable/distributed.html) | P0 DDP、进程组与通信；P1 分片与混合并行 | 官方 API；stable 会跳转到当前版，学习时使用本机版本文档；不假定 Windows 和 Linux 后端能力一致 |
+| [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/) | P0 模型使用与训练流程 | 官方课程；只选训练必需的数据接口，不展开数据工程 |
+| [Transformers](https://huggingface.co/docs/transformers/) | P0 模型配置、训练和生成 | Hugging Face 官方文档；模型权重许可独立于框架 |
+| [PEFT](https://huggingface.co/docs/peft/) | P0 LoRA 适配与 checkpoint；P1 其他适配器 | 官方文档；算法原理仍归 LLM/PEFT |
+| [TRL](https://huggingface.co/docs/trl/) | P0 SFT/DPO/GRPO 与后训练配置 | 官方文档；API 随版本变化，记录训练器、目标与具体版本 |
+| [DeepSpeed](https://www.deepspeed.ai/) | P0 ZeRO 基础与训练配置；P1 优化实践 | 官方主页及教程；区分接口配置与算法推导 |
+| [Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | P1 TP/PP/SP/CP 与大规模训练 | NVIDIA 官方仓库；仅链接，不克隆或复制源码 |
+| [vLLM](https://docs.vllm.ai/) | P0 基本推理；P1 缓存、调度与 benchmark | 官方文档；按其硬件、系统及模型支持范围选择后续任务 |
+| [SGLang](https://docs.sglang.io/) | P1 推理调度与性能对照 | 官方新文档入口；原 docs.sglang.ai 已重定向至此 |
+| [verl](https://github.com/verl-project/verl) | P1 RL 后训练与 rollout/训练协同 | 官方现仓库；原 volcengine/verl 已重定向至此 |
+| [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/) | P1 GPU 执行与存储基础；P2 kernel | NVIDIA 官方新指南；用户提供的旧 cuda-c-programming-guide 入口本次访问失败，采用已核验新入口 |
+| [Triton](https://triton-lang.org/main/index.html) | P2 分块、融合和自定义 kernel | 官方文档；根入口会跳转，仅作选学参考 |
+| [How to Scale Your Model](https://jax-ml.github.io/scaling-book/) | P1 Roofline、并行与训练/推理成本 | 作者维护的系统教材；以 TPU 系统视角为主，迁移到 GPU 时核对硬件假设 |
+| [LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness) | P0 LLM 评测协议与工具实践 | EleutherAI 官方仓库；评测数据和模型各自授权，版本与任务配置需固定 |
+| [VLMEvalKit](https://github.com/open-compass/VLMEvalKit) | P0 VLM 评测；P1 多 benchmark 对照 | OpenCompass 官方仓库；VQA/MMMU/MMBench/MathVista 等数据与协议分别核验 |
+
+Accelerate、LLaMA-Factory、OpenRLHF、TensorRT-LLM、llama.cpp、GPTQ/AWQ 及具体 benchmark 的细分文档与原论文入口，后续按选定版本逐项补录；本次不编造未核验链接。框架源码许可不自动覆盖示例数据、模型权重及第三方依赖。
 
 ## 本地资源公开资格登记
 

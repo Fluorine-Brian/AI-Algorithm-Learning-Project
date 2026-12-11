@@ -75,5 +75,30 @@ secrets*.json
 **/uploads/
 **/.streamlit/secrets.toml
 
+# LLM training, inference, profiling and compilation artifacts
+*.gguf
+*.ggml
+*.engine
+*.plan
+*.ncu-rep
+*.nsys-rep
+*.qdrep
+*.sqlite
+*.trace.json
+*.trace.json.gz
+events.out.tfevents.*
+**/checkpoint-*/
+**/checkpoint_*/
+**/adapter_weights/
+**/offload/
+**/tensorboard/
+**/benchmark_results/
+**/profiler_traces/
+**/torch_compile_debug/
+**/torchinductor_cache/
+**/triton_cache/
+**/hf_cache/
+**/.huggingface/
+
 # Public topic placeholders; never add these inside ignored private packages
 !.gitkeep

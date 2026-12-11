@@ -1,7 +1,7 @@
 <h1 align="center">AI Algorithm Learning</h1>
 
 <p align="center">
-  <strong>从数学原理到模型实现，从理论推导到独立 AI 编程</strong>
+  <strong>从数学原理到模型实现，从独立手撕到大模型训练与推理实践</strong>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 **AI Algorithm Learning** 是一个持续维护的 AI 算法学习仓库，以 **原理理解 → 数学推导 → 手算与数值计算 → 独立实现 → 验证与复盘** 为学习主线，连接基础知识、经典模型与现代基础模型。
 
-内容覆盖 Python 与科学计算、数学与优化、计算机基础、机器学习、深度学习、Transformer、大语言模型、多模态和强化学习，并通过 AI 综合编程训练跨知识点解决问题的能力。
+内容覆盖 Python 与科学计算、数学与优化、计算机基础、机器学习、深度学习、Transformer、大语言模型、多模态和强化学习；通过 LLM Engineering 理解训练、推理和计算效率，通过 AI 综合编程训练跨知识点解决问题的能力。
 
 > **建设状态**：知识专题目录已建立，内容持续补充中。部分目录仅包含 `.gitkeep`；现有代码和 Notebook 是学习材料或草稿，不代表已独立实现、验证通过或完成学习。实际记录见 [学习进度](LEARNING_PROGRESS.md)。
 
@@ -38,9 +38,11 @@
 | 你的目标 | 推荐入口 |
 | :--- | :--- |
 | 建立完整知识体系 | 阅读 [学习路线](LEARNING_ROADMAP.md)，了解知识依赖、P0/P1/P2 优先级与掌握标准 |
+| 系统练习 PyTorch 编程 | 从 [PyTorch 专项模块](Python_Basis/PyTorch/README.md) 按张量、计算、求导、训练、机制和综合练习六阶段推进 |
 | 学习某个模型或方法 | 在下方 [知识体系](#知识体系) 中进入相应专题，结合公式、代码和 Notebook 学习 |
 | 练习数学推导与计算 | 从 [Mathematics](Mathematics/) 选择专题，完成推导、手算与小规模数值检验 |
 | 训练独立 AI 编程 | 进入 [AI_Programming](AI_Programming/)，围绕输入输出、数值稳定性和验证完成综合练习 |
+| 学习大模型训练与推理工程 | 从 [LLM_Engineering](LLM_Engineering/) 进入分布式训练、框架实践、推理优化及性能分析 |
 | 查找课程、教材与论文 | 使用 [资源索引](Resources/README.md)，查看官方来源与授权状态 |
 
 仓库按专题独立组织，尚无统一运行入口或依赖环境。运行具体文件前请先阅读内容，按该专题实际需要准备 Python、NumPy 或 PyTorch 环境。
@@ -53,7 +55,7 @@
 | :--- | :--- | :--- |
 | Python 与科学计算 | 语言机制、对象与引用、NumPy 数组、PyTorch 张量与自动求导基础 | [Python_Basis](Python_Basis/) |
 | 数学与数值方法 | 线性代数、微积分、概率统计、数值分析、最优化、信息论 | [Mathematics](Mathematics/) |
-| 计算机基础 | CPU/GPU、内存与浮点、并发与并行、分布式训练与显存估算 | [Computer_Science_Basics](Computer_Science_Basics/) |
+| 计算机基础 | GPU 架构、浮点与内存、集合通信、CUDA 执行模型、Roofline 与计算瓶颈 | [Computer_Science_Basics](Computer_Science_Basics/) |
 
 ### Models & Algorithms · 模型与算法
 
@@ -61,7 +63,7 @@
 | :--- | :--- | :--- |
 | 传统机器学习 | 回归、分类、树与集成、聚类、降维、泛化与模型评估 | [Machine_Learning](Machine_Learning/) |
 | 深度学习 | 神经网络、反向传播、损失、归一化、优化器、视觉与生成模型 | [Deep_Learning](Deep_Learning/) |
-| Transformer | Attention、位置编码、Encoder/Decoder、MQA/GQA、KV Cache | [Transformer](Transformer/) |
+| Transformer | Attention、位置编码、MQA/GQA/MLA、FlashAttention、KV Cache 与长上下文 | [Transformer](Transformer/) |
 | 大语言模型 | Tokenizer、模型架构、预训练、SFT、PEFT、MoE、后训练与推理 | [LLM](LLM/) |
 | 多模态基础模型 | 表征学习、对齐与融合、CLIP、JEPA、视觉语言模型与多模态生成 | [Multimodal](Multimodal/) |
 | 强化学习 | MDP、Bellman 方程、价值与策略方法、Actor-Critic、PPO | [Reinforcement_Learning](Reinforcement_Learning/) |
@@ -70,12 +72,15 @@
 
 | 模块 | 核心内容 | 目录 |
 | :--- | :--- | :--- |
-| AI 综合编程 | 矩阵与张量计算、数值稳定性、模型训练评估、梯度验证与调试 | [AI_Programming](AI_Programming/) |
+| LLM Engineering | 分布式训练、训练/推理框架、训练优化、量化压缩、Profiling 与 Benchmark | [LLM_Engineering](LLM_Engineering/) |
+| AI 综合编程 | 数学与张量计算、Mini-GPT、LLM/VLM 训练评测、推理与性能实验 | [AI_Programming](AI_Programming/) |
 | 论文学习 | 按主题组织论文阅读、方法分析与技术讨论 | [Paper](Paper/) |
 | Vibe Coding | AI 辅助编程方法学习与项目实践 | [Vibe_Coding](Vibe_Coding/) |
 | 学习资源 | 官方课程、教材、原始论文、来源与许可证索引 | [Resources](Resources/) |
 
 以上为知识组织范围，并非已完成内容清单。数据结构刷题与竞赛编程不在本仓库范围；计算机基础服务于模型研发，Agent 专题侧重推理、规划、记忆与评测等算法知识。
+
+**内容归属**：算法原理放在学科专题，框架与效率机制放在 LLM_Engineering，跨组件实验放在 AI_Programming，通过相对链接关联。保留训练必需的数据接口与 Mask 基础，不新增数据工程路线。CUDA Kernel、Triton 与底层算子优化为进阶选学。
 
 ## 学习路线
 
@@ -98,13 +103,16 @@ flowchart TD
     ML -.-> AI["AI 综合编程 · 验证与复盘"]
     DL -.-> AI
     TR -.-> AI
+    CS --> ENG["LLM Engineering · 训练与推理效率"]
+    LLM --> ENG
+    ENG -.-> AI
 
     classDef foundation fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a;
     classDef model fill:#f0fdfa,stroke:#14b8a6,color:#134e4a;
     classDef practice fill:#fffbeb,stroke:#f59e0b,color:#78350f;
     class PY,MA,NUM,CS foundation;
     class ML,DL,TR,LLM,MM,RL,POST model;
-    class AI practice;
+    class AI,ENG practice;
 ```
 
 箭头表示建议的知识依赖，虚线表示可结合对应阶段开展的编程训练。可以围绕具体模型同步补齐数学与计算机基础；论文阅读贯穿学习过程，Vibe Coding 独立开展。详细优先级、推导要求和掌握标准见 [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md)。
@@ -164,6 +172,7 @@ Deep_Learning/Normalization/LayerNorm/
 | 数学基础 | [Mathematics for Machine Learning](https://mml-book.github.io/) |
 | 机器学习 | [Stanford CS229](https://cs229.stanford.edu/) |
 | 深度学习 | [Dive into Deep Learning](https://d2l.ai/) |
+| 大模型系统学习 | 以 [CS336 与训练推理资源索引](Resources/README.md#llm-engineering-resources) 为主线，结合官方框架文档；暂跳过数据工程专项 |
 
 ## 维护与贡献
 
